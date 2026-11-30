@@ -1,34 +1,32 @@
-//Inicializador para los inconos de lucide//
-
+// Inicializador para los íconos de Lucide y año del footer
 document.addEventListener("DOMContentLoaded", () => {
-  // inicializar íconos de Lucide//
   if (window.lucide) {
     lucide.createIcons();
-  }});
+  }
 
-  //Reproducir Video//
+  const yearEl = document.getElementById("current-year");
+  if (yearEl) {
+    yearEl.textContent = new Date().getFullYear();
+  }
+});
 
-  // Selecciona todas las tarjetas que contienen un video.
+// ================= REPRODUCIR VIDEO =================
+
+// Selecciona todas las tarjetas que contienen un video.
 const videoCards = document.querySelectorAll('[data-video-card]');
-
 
 // Detecta si el dispositivo dispone de ratón/trackpad y puede usar hover.
 const hoverAvailable = window.matchMedia('(hover: hover) and (pointer: fine)');
 
-
 /**
  * Actualiza el texto, el icono y los atributos accesibles del botón.
- * @param {HTMLElement} card - Tarjeta que contiene el video.
- * @param {boolean} isPlaying - Indica si el video se está reproduciendo.
  */
 function updateVideoButton(card, isPlaying) {
   const toggleButton = card.querySelector('[data-video-toggle]');
   const toggleText = card.querySelector('[data-toggle-text]');
   const toggleIcon = card.querySelector('[data-toggle-icon]');
 
-
   if (!toggleButton || !toggleText || !toggleIcon) return;
-
 
   toggleButton.setAttribute('aria-pressed', String(isPlaying));
   toggleButton.setAttribute(
@@ -36,76 +34,55 @@ function updateVideoButton(card, isPlaying) {
     isPlaying ? 'Pausar video' : 'Reproducir video'
   );
 
-
   toggleText.textContent = isPlaying ? 'Pausar video' : 'Reproducir video';
   toggleIcon.textContent = isPlaying ? 'Ⅱ' : '▶';
 }
 
-
 /**
  * Reproduce el video de una tarjeta.
- * play() devuelve una promesa; se captura el error por si el navegador
- * bloquea la reproducción automática.
- * @param {HTMLElement} card - Tarjeta del video.
  */
 async function playCardVideo(card) {
   const video = card.querySelector('[data-hover-video]');
   if (!video) return;
 
-
   try {
-    // El video está silenciado para permitir la reproducción automática.
     video.muted = true;
     await video.play();
     card.classList.add('is-playing');
     updateVideoButton(card, true);
   } catch (error) {
-    // Si el navegador no permite reproducirlo, se conserva el estado visual.
     console.warn('No se pudo iniciar el video:', error);
     updateVideoButton(card, false);
   }
 }
 
-
 /**
  * Pausa el video y lo devuelve al primer fotograma.
- * @param {HTMLElement} card - Tarjeta del video.
  */
 function pauseCardVideo(card) {
   const video = card.querySelector('[data-hover-video]');
   if (!video) return;
 
-
   video.pause();
 
-
-  // Volver al inicio permite que el video arranque desde el principio
-  // cada vez que el usuario vuelva a pasar el cursor por encima.
   try {
     video.currentTime = 0;
   } catch (error) {
-    // Algunos navegadores pueden no permitir cambiar currentTime antes
-    // de que los metadatos del video estén disponibles.
+    // Algunos navegadores pueden no permitir cambiar currentTime antes de cargar metadatos
   }
-
 
   card.classList.remove('is-playing');
   updateVideoButton(card, false);
 }
-
 
 // Configuración individual de cada tarjeta de video.
 videoCards.forEach((card) => {
   const video = card.querySelector('[data-hover-video]');
   const toggleButton = card.querySelector('[data-video-toggle]');
 
-
   if (!video) return;
 
-
-  // Estado inicial del botón.
   updateVideoButton(card, false);
-
 
   // En computadoras: comenzar al entrar con el cursor.
   card.addEventListener('pointerenter', (event) => {
@@ -114,14 +91,12 @@ videoCards.forEach((card) => {
     }
   });
 
-
   // En computadoras: pausar al salir de la tarjeta.
   card.addEventListener('pointerleave', (event) => {
     if (hoverAvailable.matches && event.pointerType === 'mouse') {
       pauseCardVideo(card);
     }
   });
-
 
   // En celular/tablet: el botón permite iniciar y pausar el video con un toque.
   if (toggleButton) {
@@ -136,7 +111,6 @@ videoCards.forEach((card) => {
     });
   }
 
-
   // Si el video termina por alguna razón, sincroniza el control.
   video.addEventListener('pause', () => {
     if (video.currentTime > 0 && !hoverAvailable.matches) {
@@ -145,8 +119,10 @@ videoCards.forEach((card) => {
     }
   });
 });
-/*Modal configuraciones, abre el modal de un producto y bloquea el scroll del fondo*/
+
+// ================= MODALES DE PRODUCTOS =================
 let lastFocusedElement = null;
+
 function openModal(id) {
   const modal = document.getElementById(id);
   if (!modal) return;
@@ -165,7 +141,7 @@ function closeModal(id) {
   if (lastFocusedElement) lastFocusedElement.focus();
 }
 
-// Cerrar el modal de un producto y devuelve 
+// Cerrar al hacer clic fuera de la tarjeta o presionar Escape
 document.addEventListener("click", (e) => {
   if (e.target.classList.contains("modal") && e.target.classList.contains("is-open")) {
     closeModal(e.target.id);
@@ -178,3 +154,10 @@ document.addEventListener("keydown", (e) => {
     if (openModalEl) closeModal(openModalEl.id);
   }
 });
+
+// ================= BOTÓN DE WHATSAPP =================
+function openWhatsApp(mensaje) {
+  const telefono = "525500000000"; // <-- Pon aquí tu número con 52 al inicio
+  const url = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
+  window.open(url, "_blank", "noopener,noreferrer");
+}

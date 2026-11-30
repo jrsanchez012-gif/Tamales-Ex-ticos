@@ -1,98 +1,92 @@
 <!DOCTYPE html> <!--JOSUÉ SÁNCHEZ-ENTREGABLE 2-->
-<html>
+<html lang="es">
 <head>
   <meta charset="UTF-8">
-  <meta name="description" content="Venta de Tamales Exóticos Belen y Juanito en la Ciudad de México">
-  <meta name="keywords" content="Josué Sánchez, Tamales, Tamales Exóticos, Comida Ciudad de México, Exótico, Belen. Juanito, Belen y Juanito">
+  <meta name="description" content="Venta de Tamales Exóticos Belén y Juanito en la Ciudad de México">
+  <meta name="keywords" content="Josué Sánchez, Tamales, Tamales Exóticos, Comida Ciudad de México, Exótico, Belén, Juanito, Belén y Juanito">
   <meta name="author" content="Josué Sánchez">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/lucide@0.577.0/dist/umd/lucide.min.js"></script>
   <link rel="stylesheet" href="CSS/style.css">
-  <title>Tamales Exoticos Belen y Juanito / Josué Sánchez</title>
+  <title>Tamales Exóticos Belén y Juanito / Josué Sánchez</title>
 </head>
-<!--AQUÍ INICIA EL CUERPO DE MI PAGINA-->
+
 <body>
 
-    <!--=============ENCABEZADO DE LA PÁGINA==================-->
-    <header class="header-TamalesJS">
-        <div class="container header-inicio">
-            <a href="index.html" class="logo-Tamales">
-              <img src="IMG/Logo.png" alt="logo de Tamales exóticos">
-            </a>
-            <nav class="Tamales-Exóticos-Belen-y-Juanito">
-                <ul>
-                    <li><a href="#inicio">Inicio</a></li>
-                    <li><a href="#productos">Productos</a></li>
-                    <li><a href="#Sobre nosotros">Sobre nosotros</a></li>
-                    <li><a href="#contacto">Contacto</a></li>
-                </ul>
-                <button type="button" class="btn primary" onclick="openWhatsApp('Hola, quisiera conocer acerca sobre tus tamales, precios y/o servicios')">
-                  <i data-lucide="message-circle"></i> Enviar Mensaje 
-                </button>
-            </nav>
-        </div>
-    </header>
+  <!--============= ENCABEZADO DE LA PÁGINA ==================-->
+  <header class="header-TamalesJS">
+    <div class="container header-inicio">
+      <a href="#inicio" class="logo-Tamales">
+        <img src="IMG/Logo.png" alt="Logo de Tamales Exóticos Belén y Juanito">
+      </a>
+      <nav class="Tamales-Exóticos-Belen-y-Juanito">
+        <ul>
+          <li><a href="#inicio">Inicio</a></li>
+          <li><a href="#productos">Productos</a></li>
+          <li><a href="#diferenciador">Sobre nosotros</a></li>
+          <li><a href="#opiniones">Opiniones</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+        <button type="button" class="btn primary" onclick="openWhatsApp('Hola, quisiera conocer acerca sobre tus tamales, precios y/o servicios')">
+          <i data-lucide="message-circle"></i> Enviar Mensaje 
+        </button>
+      </nav>
+    </div>
+  </header>
 
-<!--===============CONTENIDO PRINCIPAL===================-->
+  <!--=============== CONTENIDO PRINCIPAL ===================-->
+  <main> 
 
-<main> 
-
-
-<!--===============SECCIÓN DEL HERO=================-->
-  <section class="intro" aria-labelledby="intro-title">
-      <p class="intro-eyebrow">Cocina artesanal desde 1990</p>
+    <!--=============== SECCIÓN DEL HERO =================-->
+    <section class="intro" aria-labelledby="intro-title" id="inicio">
+      <p class="intro-eyebrow">COCINA ARTESANAL DESDE 1990</p>
       <h1 class="intro-title" id="intro-title">Tamales exóticos<br><span>que conquistan al primer bocado...</span></h1>
       <p class="intro-description">Ingredientes selectos y combinaciones únicas hechas al momento en la Ciudad de México.</p>
-  </section>
-<!--===============Aquí vamos a colocar el video y las 2 imagenes=================-->
+    </section>
 
-  <!-- Galería principal: un video y dos imágenes -->
+    <!-- Galería principal: un video y dos imágenes -->
     <section class="gallery" id="galeria" aria-label="Galería principal">
 
-
       <!-- VIDEO -->
-      <article class="media-card media-cardvideo" data-video-card>
-        <!-- Sustituye el archivo de video por el tuyo. Se recomienda MP4  -->
+      <article class="media-card media-card-video" data-video-card>
         <video
-          class="media-card media-card-video"
+          class="media-card__media media-card-video"
           data-hover-video
+          autoplay
           muted
           loop
           playsinline
           preload="metadata"
-          poster="IMG/VideoTamal.mp4"
+          poster="IMG/tamal6.jpg"
           aria-label="Video de presentación">
           <source src="IMG/VideoTamal.mp4" type="video/mp4">
           Tu navegador no puede reproducir este video.
         </video>
 
-
-<!-- Capa oscura que permite leer el texto sobre el video -->
         <div class="media-card__shade" aria-hidden="true"></div>
 
-<!-- Texto que aparece sobre el panel -->
-       <div class="media-card__content">
+        <div class="media-card__content">
           <p class="media-card__number">01 / EN LA VAPORERA</p>
           <h2 class="media-card__title">EL ARTE DEL<br>TAMAL EXÓTICO</h2>
           <a class="media-card__link" href="#productos">Ver menú <span aria-hidden="true">↗</span></a>
         </div>
 
-
-<!-- Control visible en pantallas táctiles y accesible con teclado -->
         <button class="video-toggle" type="button" data-video-toggle aria-label="Reproducir video" aria-pressed="false">
           <span class="video-toggle__icon" data-toggle-icon aria-hidden="true">▶</span>
           <span class="video-toggle__text" data-toggle-text>Reproducir video</span>
         </button>
       </article>
 
-   <!--  IMAGEN 1-->
+      <!-- IMAGEN 1 -->
       <article class="media-card">
         <img
           class="media-card__media media-card__image"
           src="IMG/tamal4.jpg"
-          alt="TamalChocolate"
+          alt="Tamal de Chocolate"
           loading="lazy">
         <div class="media-card__shade" aria-hidden="true"></div>
         <div class="media-card__content">
@@ -100,32 +94,34 @@
           <h2 class="media-card__title">CHOCOLATE,<br>MIEL Y ALMENDRAS</h2>
           <a class="media-card__link" href="#contacto">Hacer pedido <span aria-hidden="true">↗</span></a>
         </div>
-  </article>
+      </article>
 
-      <!--  IMAGEN 2-->
+      <!-- IMAGEN 2 -->
       <article class="media-card">
         <img
           class="media-card__media media-card__image"
           src="IMG/tamal6.jpg"
-          alt="Tamalmaizazul"
+          alt="Tamal de maíz azul"
           loading="lazy">
-          <div class="media-card__shade" aria-hidden="true"></div>
-          <div class="media-card__content">
+        <div class="media-card__shade" aria-hidden="true"></div>
+        <div class="media-card__content">
           <p class="media-card__number">03 / ESPECIALIDADES</p>
           <h2 class="media-card__title">MAÍZ AZUL<br>Y RELLENOS ÚNICOS</h2>
           <a class="media-card__link" href="#productos">Explorar sabores <span aria-hidden="true">↗</span></a>
         </div>
       </article>
+
     </section>
-<!--SECCIÓN PRODUCTOS Y SERVICIOS-->
-        <section id="productos" class="products">
+
+    <!--=============== SECCIÓN PRODUCTOS Y SERVICIOS ===============-->
+    <section id="productos" class="products">
       <div class="container">
         <div class="section-heading reveal">
           <p class="eyebrow">Contigo desde 1990</p>
           <h2>Tamales tradicionales hechos con amor</h2>
           <p class="lead">Echa un vistazo a nuestros productos más cotizados</p>
         </div> 
-<!-- CONTENEDOR ÚNICO DE LA CUADRÍCULA -->
+
         <div class="product-grid">
 
           <!-- PRODUCTO 1 -->
@@ -201,38 +197,39 @@
           </article>
 
         </div>
+      </div>
+    </section>
 
-  <!--Sección diferenciadores-->
-
-<section id="diferenciador" class="unicos">
+    <!--=============== SECCIÓN DIFERENCIADORES ===============-->
+    <section id="diferenciador" class="unicos">
       <div class="container">
         <div class="section-heading reveal">
           <h2>¿Por qué somos los mejores en hacer tamales exóticos?</h2>
         </div>
 
         <div class="benefits-grid">
-          <!--Diferenciador 1-->
+          <!-- Diferenciador 1 -->
           <article class="benefit-card reveal">
             <div class="benefit-icon"><i data-lucide="chef-hat"></i></div>
             <h3>Sabores de autor únicos</h3>
             <p>Fusionamos la cocina tradicional mexicana con ingredientes exóticos que no encontrarás en otro lugar.</p>
           </article>
 
-          <!--Diferenciador 2-->
+          <!-- Diferenciador 2 -->
           <article class="benefit-card reveal">
             <div class="benefit-icon"><i data-lucide="amphora"></i></div>
             <h3>Maíz nixtamalizado artesanal</h3>
             <p>Preparamos nuestra masa desde cero todos los días con maíz seleccionado para lograr una textura suave y esponjosa.</p>
           </article>
 
-          <!--Diferenciador 3-->
+          <!-- Diferenciador 3 -->
           <article class="benefit-card reveal">
             <div class="benefit-icon"><i data-lucide="book-open"></i></div>
             <h3>Recetas con historia desde 1990</h3>
             <p>Más de tres décadas perfeccionando nuestro sazón casero, salsas de molcajete y cocción lenta al vapor.</p>
           </article>
 
-          <!--Diferenciador 4-->
+          <!-- Diferenciador 4 -->
           <article class="benefit-card reveal">
             <div class="benefit-icon"><i data-lucide="cooking-pot"></i></div>
             <h3>Recién hechos hasta tu mesa</h3>
@@ -241,24 +238,23 @@
         </div>
       </div>
     </section>
-<!--Testimonios historias, opiniones, reseñas, etc-->
 
- <section class="testimonials">
-  <div class="container">
-    <div class="section-heading reveal">
-      <p class="eyebrow">Sabores que conquistan</p>
-      <h2>Lo que dicen nuestros clientes</h2>
-    </div>
-
+    <!--=============== TESTIMONIOS Y RESEÑAS ===============-->
+    <section id="opiniones" class="testimonials">
+      <div class="container">
+        <div class="section-heading reveal">
+          <p class="eyebrow">Sabores que conquistan</p>
+          <h2>Lo que dicen nuestros clientes</h2>
+        </div>
 
         <div class="testimonial-viewport">
           <div id="testimonial-track" class="testimonial-track">
 
-<!--Testimonio 1-->
+            <!-- Testimonio 1 -->
             <article class="testimonial-slide">
               <div class="testimonial-card">
                 <div class="testimonial-header">
-                  <img class="avatar" src="IMG/Aimep3.jpg" alt="Foto de grupo de amigas en evento.">
+                  <img class="avatar" src="IMG/Aimep3.jpg" alt="Foto de Marisol Domínguez">
                   <div>
                     <p class="name">Marisol Domínguez</p>
                     <p class="occasion">Reunión Familiar</p>
@@ -268,11 +264,12 @@
                 <div class="stars" aria-label="Cinco estrellas">★★★★★</div>
               </div>
             </article>
-<!--Testimonio 2-->
-             <article class="testimonial-slide">
+
+            <!-- Testimonio 2 -->
+            <article class="testimonial-slide">
               <div class="testimonial-card">
                 <div class="testimonial-header">
-                  <img class="avatar" src="IMG/Kimberly.jpg" alt="Foto de mujer esperando en el comedor.">
+                  <img class="avatar" src="IMG/Kimberly.jpg" alt="Foto de Kimberly Irene">
                   <div>
                     <p class="name">Kimberly Irene</p>
                     <p class="occasion">Antojo en Casa</p>
@@ -282,11 +279,12 @@
                 <div class="stars" aria-label="Cinco estrellas">★★★★★</div>
               </div>
             </article>
-<!--Testimonio 3-->
-             <article class="testimonial-slide">
+
+            <!-- Testimonio 3 -->
+            <article class="testimonial-slide">
               <div class="testimonial-card">
                 <div class="testimonial-header">
-                  <img class="avatar" src="IMG/Paolita.jpg" alt="Foto en la cocina frente a la estufa.">
+                  <img class="avatar" src="IMG/Paolita.jpg" alt="Foto de Paolita Suárez">
                   <div>
                     <p class="name">Paolita Suárez</p>
                     <p class="occasion">Cero Cocina</p>
@@ -296,11 +294,12 @@
                 <div class="stars" aria-label="Cinco estrellas">★★★★★</div>
               </div>
             </article>
-<!--Testimonio 4-->
-             <article class="testimonial-slide">
+
+            <!-- Testimonio 4 -->
+            <article class="testimonial-slide">
               <div class="testimonial-card">
                 <div class="testimonial-header">
-                  <img class="avatar" src="IMG/OIP (12).webp" alt="Foto de mujer sonriendo haciendo un corazón con las manos.">
+                  <img class="avatar" src="IMG/OIP (12).webp" alt="Foto de Claudia S.">
                   <div>
                     <p class="name">Claudia S.</p>
                     <p class="occasion">Desayuno en CDMX</p>
@@ -310,11 +309,14 @@
                 <div class="stars" aria-label="Cinco estrellas">★★★★★</div>
               </div>
             </article>
-            </div>
-            </div>
-            </div>
-       <!--NOS ENCONTRAMOS EN: DIRECCIÓN, CORREO DE CONTACTO, ETC-->     
-       <section id="contacto" class="contact">
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!--=============== CONTACTO Y REDES ===============-->     
+    <section id="contacto" class="contact">
       <div class="container contact-panel reveal">
         <div class="contact-text">
           <p class="eyebrow">Nos encontramos en</p>
@@ -323,27 +325,28 @@
           <button type="button" class="btn primary" onclick="openWhatsApp('Hola, quisiera saber más información para la realización de un pedido de Tamales')">Escribir por WhatsApp</button>
         </div>
 
-
         <aside class="contact-info" aria-label="Datos de contacto">
           <ul>
             <li><i data-lucide="instagram"></i> <a href="https://www.instagram.com/fetisssz?knvt=bDI3bjcybmw2bzc0&utm_source=qr" target="_blank" rel="noopener noreferrer">@Fetisssz</a></li>
             <li><i data-lucide="facebook"></i> <a href="https://www.facebook.com/share/1EkBckAfUx/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">TamalesBelenyJuanito</a></li>
-            <li><i data-lucide="mail"></i> <a href="jr.sanchez012@ebc.edu.mx">jr.sanchez012@ebc.edu.mx</a></li>
-            <li><i data-lucide="map"></i> <a href="https://maps.app.goo.gl/uQZXKwqNaEER64vq8">Laboratorios Castillejos</a></li>
+            <li><i data-lucide="mail"></i> <a href="mailto:jr.sanchez012@ebc.edu.mx">jr.sanchez012@ebc.edu.mx</a></li>
+            <li><i data-lucide="map"></i> <a href="https://maps.app.goo.gl/uQZXKwqNaEER64vq8" target="_blank" rel="noopener noreferrer">Laboratorios Castillejos</a></li>
             <li><i data-lucide="clock-3"></i> Lunes a domingo, 7:00 a 20:00</li>
           </ul>
         </aside>
       </div>
     </section>
- </section>
-</main>
 
-<!--Footer ó pie de página-->
+  </main>
+
+  <!--=============== FOOTER ===============-->
   <footer class="site-footer">
-    <p>© <span id="current-year"></span> Tamales exóticos Belen y Juanito. Todos los derechos reservados.</p>
+    <p>© <span id="current-year"></span> Tamales Exóticos Belén y Juanito. Todos los derechos reservados.</p>
     <a href="#inicio">Volver arriba ↑</a>
   </footer>
-<!--Modal para los productos tamales -->
+
+  <!--=============== MODALES DE PRODUCTOS ===============-->
+
   <!-- 1. MODAL TAMAL ONIGIRI -->
   <div id="modal-onigiri" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-onigiri-title">
     <div class="modal-panel">
@@ -476,7 +479,7 @@
     </div>
   </div>
 
-<script src="JS/script.js"></script>
+  <script src="JS/script.js"></script>
 
 </body>
 </html>
